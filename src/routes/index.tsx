@@ -274,7 +274,7 @@ const pillars: {
     id: "journey-alerts",
     name: "Journey Alerts",
     tagline: "Sit back. Your train keeps you posted.",
-    text: "Tell RailBuzz your train, the day and your stations, just once. Your phone then keeps you posted till your stop, even with the app closed.",
+    text: "Set up your journey once and let RailBuzz keep you informed along the way, right until your destination, even when the app is closed.",
     points: [
       { icon: Clock, title: "Updates about every hour", text: "Where the train is and whether it is on time, sent as it leaves its halts." },
       { icon: BellRing, title: "Boarding alerts", text: "About 30 minutes before the train reaches your station, and again just before, with the platform when it is known." },
@@ -383,7 +383,8 @@ function Index() {
             Live train status, and a <span className="text-primary">chat room for your train.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">
-            Track your train live, turn on journey alerts, get the latest railway news, and chat with fellow passengers on board.
+            <strong className="mb-1 block font-semibold text-foreground">Your Journey. Always Connected.</strong>
+            Live train tracking, smart journey alerts, the latest railway news, and conversations with fellow passengers — all in one app.
           </p>
           {/* Play first; then a train and a PNR, each one tap from its box (the owner, 16 November 2026). */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
