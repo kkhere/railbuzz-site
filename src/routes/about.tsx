@@ -14,7 +14,7 @@ import { PLAY_URL, SITE_URL, pageHead, pageUrl } from "@/lib/legal-page";
 
 const TITLE = "About RailBuzz: Live Train Status and Train Chat";
 const DESCRIPTION =
-  "RailBuzz is a free Android app for Indian Railways passengers: live train status, travel updates for the trains you subscribe to, PNR status, railway news and train chat. Made in India.";
+  "RailBuzz is a free Android app for Indian Railways passengers: live train status, journey alerts for your trains, PNR status, railway news and train chat. Made in India.";
 
 const features: { name: string; text: ReactNode }[] = [
   {
@@ -22,7 +22,7 @@ const features: { name: string; text: ReactNode }[] = [
     text: "The station a train last passed, how late it is running and when it will reach every halt ahead, with RailBuzz's own arrival estimates.",
   },
   {
-    name: "Subscribe to a Train",
+    name: "Journey Alerts",
     text: "An update on your phone about every hour, an alert before your boarding station and another before your destination, even with the app closed.",
   },
   {

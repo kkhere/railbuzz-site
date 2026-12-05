@@ -84,7 +84,7 @@ function StationPage() {
           <div>
             <h2 className="text-2xl font-bold">Waiting for a train? Keep it in your pocket.</h2>
             <p className="mt-2 text-muted-foreground">
-              Subscribe to it in RailBuzz for travel updates, or join its chat room to hear from the
+              Get journey alerts for it in RailBuzz, or join its chat room to hear from the
               passengers on board.
             </p>
           </div>

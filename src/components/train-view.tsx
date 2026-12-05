@@ -164,7 +164,7 @@ export function TrainView({ t }: { t: Train }) {
               },
               {
                 icon: BellRing,
-                title: "Subscribe for travel updates",
+                title: "Journey Alerts",
                 text: "An update about every hour, and alerts before your stations.",
               },
               {

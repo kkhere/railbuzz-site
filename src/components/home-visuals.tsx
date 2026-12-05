@@ -65,7 +65,7 @@ export function StatusVisual() {
 
 type Push = { at: string; label: string; text: string };
 
-// One journey of Subscribe to a Train, as the phone shows it. The words follow
+// One journey's Journey Alerts, as the phone shows them. The words follow
 // the app's own (util/notification/TrainPush.kt, delayText's "12min"), and the
 // times match StatusVisual's run: due out 10:00, left 10:12, 12 min late.
 export const destinationPush: Push = {
@@ -99,7 +99,7 @@ export function PushCard({ push, className = "" }: { push: Push; className?: str
 
 export function SubscribeVisual() {
   return (
-    <Screen title="Subscribe to a Train" sub="Vijayawada Jn → Secunderabad Jn · Today">
+    <Screen title="Journey Alerts" sub="Vijayawada Jn → Secunderabad Jn · Today">
       <ol className="space-y-2.5">
         {journey.map((p, i) => (
           <li key={p.at}>

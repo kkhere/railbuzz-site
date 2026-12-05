@@ -24,7 +24,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Can I get running status without checking again and again?",
-    a: "Yes. In the RailBuzz app, Subscribe to a Train sends an alert before the train reaches your boarding station, an update about every hour on the way, and an alert about 20 minutes before your destination.",
+    a: "Yes. In the RailBuzz app, Journey Alerts send an alert before the train reaches your boarding station, an update about every hour on the way, and an alert about 20 minutes before your destination.",
   },
 ];
 
@@ -86,8 +86,8 @@ function RunningStatusGuide() {
       <h2>Running status in RailBuzz</h2>
       <p>
         The RailBuzz app shows each halt as departed, at the station or ahead, with expected times, and refreshes while you look. Without a
-        signal it keeps the last live update and estimates where the train is. Subscribe to a Train sends the alerts for you, and the
-        train's chat room has passengers on board saying what is happening. Search for your train on{" "}
+        signal it keeps the last live update and estimates where the train is. Journey Alerts keep you posted without opening
+        the app, and the train's chat room has passengers on board saying what is happening. Search for your train on{" "}
         <Link to="/trains/">Search Trains</Link> to see its timetable first.
       </p>
     </Article>

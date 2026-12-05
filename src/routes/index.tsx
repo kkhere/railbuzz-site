@@ -44,7 +44,7 @@ import { SearchHub, openSearch } from "@/components/search-hub";
 
 const TITLE = "RailBuzz: Live Train Status, PNR & Train Chat for Indian Railways";
 const DESCRIPTION =
-  "Live train status, travel updates for the trains you subscribe to, PNR status and a chat room for your train. Free Android app for Indian Railways.";
+  "Live train status, journey alerts for your trains, PNR status and a chat room for your train. Free Android app for Indian Railways.";
 
 type Faq = { q: string; a: ReactNode; text: string };
 
@@ -71,10 +71,10 @@ const faqs: Faq[] = [
   {
     q: "How do I get alerts before my station?",
     text:
-      "In the app, tap Subscribe to a Train and choose your train, the day and the stations where you get on and get down. RailBuzz then updates you about every hour, alerts you about 30 minutes before your boarding station, and again about 20 minutes before your stop. You are also told if the train is delayed or cancelled.",
+      "In the app, tap Journey Alerts and choose your train, the day and the stations where you get on and get down. RailBuzz then updates you about every hour, alerts you about 30 minutes before your boarding station, and again about 20 minutes before your stop. You are also told if the train is delayed or cancelled.",
     a: (
       <>
-        In the app, tap <strong className="text-foreground">Subscribe to a Train</strong> and choose your train, the day and
+        In the app, tap <strong className="text-foreground">Journey Alerts</strong> and choose your train, the day and
         the stations where you get on and get down. RailBuzz then updates you about every hour, alerts you about 30 minutes
         before your boarding station, and again about 20 minutes before your stop. You are also told if the train is delayed
         or cancelled.
@@ -172,7 +172,7 @@ const structuredData = {
       name: "RailBuzz",
       url: `${SITE_URL}/`,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
-      description: "RailBuzz makes a free Android app for Indian Railways passengers: live train status, travel updates for the trains you subscribe to, PNR status and a chat room for every train.",
+      description: "RailBuzz makes a free Android app for Indian Railways passengers: live train status, journey alerts for your trains, PNR status and a chat room for every train.",
       foundingDate: "2026-11",
       areaServed: { "@type": "Country", name: "India" },
       email: "support@railbuzz.in",
@@ -225,11 +225,11 @@ export const Route = createFileRoute("/")({
 // The four things RailBuzz does, under the hero; each opens its section below.
 // Taglines chosen by the owner, 15 November 2026. Latest Railway News is in
 // the features below, not here (the owner, 16 November 2026).
-// Subscribe and Train chat carry a green Live label, as the app's chat does
+// Journey Alerts and Train chat carry a green Live label, as the app's chat does
 // (the owner, 16 November 2026); no card is highlighted over the others.
 const highlights: { icon: LucideIcon; title: string; text: string; href: string; live?: { short: string; long: string } }[] = [
   { icon: MapPin, title: "Live Running Status", text: "Where your train is, how late it is, and when it reaches your station.", href: "#running-status" },
-  { icon: BellRing, title: "Subscribe to a Train", text: "Sit back. Your train updates you every hour, right in your notifications.", href: "#subscribe", live: { short: "Live", long: "Live updates" } },
+  { icon: BellRing, title: "Journey Alerts", text: "Sit back. Your train updates you every hour, right in your notifications.", href: "#journey-alerts", live: { short: "Live", long: "Live updates" } },
   { icon: MessageCircle, title: "Train Chat", text: "Your train's own group chat: delays, platforms, help and a little fun.", href: "#train-chat", live: { short: "Live", long: "Live" } },
   { icon: Sparkles, title: "RailBuzz AI", text: "Ask anything about your journey. Food, fares, refunds, rules.", href: "#railbuzz-ai" },
 ];
@@ -271,8 +271,8 @@ const pillars: {
     // Worded as the app's own card ("Hourly updates till your stop"): the
     // updates come about every hour, the two alerts are timed to the passenger's
     // stations from the train's live position (train-watch).
-    id: "subscribe",
-    name: "Subscribe to a Train",
+    id: "journey-alerts",
+    name: "Journey Alerts",
     tagline: "Sit back. Your train keeps you posted.",
     text: "Tell RailBuzz your train, the day and your stations, just once. Your phone then keeps you posted till your stop, even with the app closed.",
     points: [
@@ -332,7 +332,7 @@ const pillars: {
 const steps = [
   { title: "Install and sign in", text: "Get RailBuzz from Google Play and sign in with your mobile number or your Google account." },
   { title: "Find your train", text: "Search by train number or name, or pick from the popular trains for your state." },
-  { title: "Follow it, or join the chat", text: "Open Running Status, subscribe to a train for travel updates, or tap Join Chat." },
+  { title: "Follow it, or join the chat", text: "Open Running Status, turn on Journey Alerts, or tap Join Chat." },
 ];
 
 const safety: Point[] = [
@@ -383,7 +383,7 @@ function Index() {
             Live train status, and a <span className="text-primary">chat room for your train.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">
-            Track your train live, subscribe to a train for travel updates, get the latest railway news, and chat with fellow passengers on board.
+            Track your train live, turn on journey alerts, get the latest railway news, and chat with fellow passengers on board.
           </p>
           {/* Play first; then a train and a PNR, each one tap from its box (the owner, 16 November 2026). */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
@@ -593,7 +593,7 @@ function Index() {
             <div>
               <h2 className="text-3xl font-bold md:text-4xl">Your next journey, with company.</h2>
               <p className="mt-3 max-w-xl text-lg text-muted-foreground">
-                Live status, travel updates for the trains you subscribe to, and a chat room for your train. Free on Android.
+                Live status, journey alerts for your trains, and a chat room for your train. Free on Android.
               </p>
             </div>
             <PlayBadge medium="home_closing" />
