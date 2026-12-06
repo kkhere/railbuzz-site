@@ -79,8 +79,13 @@ export function Logo({ className = "" }: { className?: string }) {
           in dark, the app's light one (ic_logo_emblem_light) in light (the owner's pick, 15 November 2026). */}
       <img src={logo} alt="" width={40} height={40} className="size-9 min-[400px]:size-10 light:hidden" />
       <img src={logoLight} alt="" width={40} height={40} className="hidden size-9 min-[400px]:size-10 light:block" />
-      <span>
-        Rail<span className="text-primary">Buzz</span>
+      {/* "Track and Chat" under the name, in the header and the footer (the owner, 6 December 2026).
+          No wider than the name (10 px on phones under 400 px, else 11), so the logo is no wider than it was. */}
+      <span className="flex flex-col gap-0.5 leading-none">
+        <span>
+          Rail<span className="text-primary">Buzz</span>
+        </span>
+        <span className="font-sans text-[0.625rem] font-medium tracking-wide text-muted-foreground min-[400px]:text-[0.6875rem]">Track and Chat</span>
       </span>
     </Link>
   );
