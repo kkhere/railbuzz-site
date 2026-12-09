@@ -182,6 +182,18 @@
       email address, name, location or a device or advertising identifier.</td>
       <td>Unlinked from you on deletion; deleted after 13 months</td>
     </tr>
+    <tr id="guest-mode">
+      <td><strong>Guest mode</strong> (only if you continue as a guest)</td>
+      <td>Letting you search trains, see running status and check a PNR without an
+      account, and keeping guests&rsquo; lookups within their daily limits. Kept
+      against an anonymous identifier Firebase makes for this installation, never a
+      name, number or email address: the time and kind of each lookup (running
+      status, timetable, route, fare or PNR, never the PNR itself), the usage events
+      above, and this installation&rsquo;s identifier. Logging in from guest mode is
+      counted as such, and the app then asks Firebase to delete the anonymous
+      account.</td>
+      <td>Deleted after 90 days</td>
+    </tr>
     <tr>
       <td><strong>Crash reports</strong></td>
       <td>Finding and fixing crashes.</td>
@@ -401,7 +413,7 @@
   <p>We do not sell your data and we do not use it for advertising. We use these providers:</p>
   <div class="table-scroll"><table>
     <tr><th>Provider</th><th>What reaches them</th></tr>
-    <tr><td><strong>Google Firebase</strong> (Authentication)</td><td>Your mobile number, to send and check the verification code. If you sign in with Google, your Google account&rsquo;s name and email address</td></tr>
+    <tr><td><strong>Google Firebase</strong> (Authentication)</td><td>Your mobile number, to send and check the verification code. If you sign in with Google, your Google account&rsquo;s name and email address. As a guest, only the anonymous identifier it makes</td></tr>
     <tr><td><strong>Google Firebase</strong> (Cloud Messaging)</td><td>Your phone&rsquo;s notification token, and the text of each notification: in chat, the sender&rsquo;s alias and the start of the message, with long numbers hidden; for a train you follow, its running status; for an account alert, what happened and when</td></tr>
     <tr><td><strong>Google Play</strong> (Integrity API)</td><td>When a code is checked, Google Play checks that the app came from Google Play and runs on a genuine Android device, and tells our server the result. The request is tied to that one check; it carries no name, number or message</td></tr>
     <tr><td><strong>Google Firebase</strong> (Crashlytics)</td><td>Crash diagnostics and your account identifier, a random code that is not your number or name</td></tr>
