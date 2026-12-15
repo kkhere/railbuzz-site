@@ -1,5 +1,5 @@
 <p class="updated">
-    Last updated 13 December 2026 · App: <code>com.railbuzz.app</code>
+    Last updated 16 December 2026 · App: <code>com.railbuzz.app</code>
   </p>
 
   <p>
@@ -141,8 +141,22 @@
       <td><strong>Usage limits</strong></td>
       <td>The time of each question to the RailBuzz AI assistant and of each live
       train lookup, to enforce the daily limits. Never the question itself, and
-      never a PNR number.</td>
-      <td>Until you delete your account</td>
+      never a PNR number. For each PNR you check, a one-way code made from it on
+      our server, which cannot be turned back into the number, so that checking
+      the same PNR again the same day is not counted against your limit.</td>
+      <td>Until you delete your account; the PNR codes are deleted at the end of
+      the day (midnight, India time)</td>
+    </tr>
+    <tr id="pnr-answers">
+      <td><strong>PNR status answers</strong></td>
+      <td>When anyone checks a PNR, the status RailRadar sends back is kept on our
+      server for a short while, so that checking the same PNR again is answered
+      without asking RailRadar again: 10 minutes to 3 hours, depending on what can
+      still change (a waitlisted ticket the shortest). It is kept under the one-way
+      code above, with the PNR number taken out and nothing about who asked; it
+      holds the train, journey date, class, stations and each passenger&rsquo;s
+      booking status, coach and berth, and no names.</td>
+      <td>Deleted when its time is up, and always by midnight (India time)</td>
     </tr>
     <tr>
       <td><strong>Railway news you have been shown</strong></td>
@@ -192,10 +206,11 @@
       our servers against your guest account&rsquo;s anonymous identifier (next
       row), never a name, number or email address: the time and kind of each lookup
       (running status, timetable, route, fare or PNR, never the PNR itself), the
-      usage events above, and this installation&rsquo;s identifier. Logging in from
-      guest mode is counted as such.</td>
+      usage events above, and this installation&rsquo;s identifier. For each PNR
+      checked, a one-way code made from it, as in Usage limits above. Logging in
+      from guest mode is counted as such.</td>
       <td>Deleted from our servers after 90 days, whether or not the guest account
-      still exists</td>
+      still exists; the PNR codes at the end of the day</td>
     </tr>
     <tr id="guest-account">
       <td><strong>Guest mode: your guest account</strong> (only if you continue as
