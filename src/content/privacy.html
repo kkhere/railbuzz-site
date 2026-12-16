@@ -152,7 +152,9 @@
       <td>When anyone checks a PNR, the status RailRadar sends back is kept on our
       server for a short while, so that checking the same PNR again is answered
       without asking RailRadar again: 10 minutes to 3 hours, depending on what can
-      still change (a waitlisted ticket the shortest). It is kept under the one-way
+      still change (a waitlisted ticket the shortest), or until midnight when it
+      can no longer change (the journey is over, or the train or every ticket is
+      cancelled). It is kept under the one-way
       code above, with the PNR number taken out and nothing about who asked; it
       holds the train, journey date, class, stations and each passenger&rsquo;s
       booking status, coach and berth, and no names.</td>
