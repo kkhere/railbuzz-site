@@ -1,5 +1,5 @@
 <p class="updated">
-    Last updated 16 December 2026 · App: <code>com.railbuzz.app</code>
+    Last updated 25 December 2026 · App: <code>com.railbuzz.app</code>
   </p>
 
   <p>
@@ -465,35 +465,55 @@
     <tr><td><strong>Supabase</strong></td><td>Hosts the database and the server functions that hold your account and everything listed above</td></tr>
     <tr><td><strong>RailRadar</strong></td><td>Train numbers, station codes and dates, and a PNR number when you check one. The requests come from our servers, with nothing that identifies you</td></tr>
     <tr><td><strong>Your phone&rsquo;s speech service</strong> (usually Google&rsquo;s)</td><td>What you say after tapping the mic in RailBuzz AI, while it listens. It is part of your phone, not a service RailBuzz runs: it turns speech into words and gives the app only the words &mdash; see <a href="#voice">above</a></td></tr>
-    <tr><td><strong>Google Gemini</strong></td><td>What you type to the RailBuzz AI assistant. Also, recent messages from a chat room when our automated safety checks flag that room for review &mdash; see below</td></tr>
+    <tr><td><strong>Google Gemini</strong></td><td>What you type to the RailBuzz AI assistant. Also, a chat message that shows a warning sign or that a passenger reports, and recent messages from a chat room when our automated safety checks flag that room for review, in both cases without names, phone numbers or email addresses &mdash; see <a href="#automated-checks">below</a></td></tr>
     <tr><td><strong>OpenAI</strong></td><td>Messages other passengers liked, disliked, reported or blocked over, with the messages around them, when we check whether that reaction was fair &mdash; see <a href="#contribution-scores">below</a>. OpenAI does not train its models on what it is sent through its API, and keeps it for up to 30 days to detect abuse of its service</td></tr>
     <tr><td><strong>Resend</strong></td><td>Sends the verification code and the welcome email to the address you give us, and the email telling your Google address that your mobile number changed. Also delivers safety alert emails to our support address; these name the account identifier of a reported passenger and say why the alert was raised. They never contain your messages, your mobile number or your alias</td></tr>
   </table></div>
   <p>
     Resend receives safety alerts only when our automated checks escalate
-    something &mdash; a passenger collecting repeated reports, or a chat room
-    flagged for review. Most accounts never appear in one.
+    something &mdash; a passenger collecting repeated reports, a chat room
+    flagged for review, or messages in a room that Gemini thought broke our
+    community guidelines. Those last say how many messages and which room,
+    never what they said. Most accounts never appear in one.
   </p>
 
-  <h2>Automated safety checks on chat rooms</h2>
+  <h2 id="automated-checks">Automated safety checks on chat</h2>
   <p>
-    Chat rooms are monitored automatically for signs that a conversation has
+    Chat is monitored automatically for signs that a conversation has
     turned abusive &mdash; a spike in reports and blocks, several people turning
     on one person, or language associated with threats, sexual harassment,
     hate, scams or someone&rsquo;s private details being posted.
   </p>
   <p>
-    Most of this happens inside our own database and nothing leaves it. When
-    those signals suggest a room may have turned abusive, a recent extract of
-    that room&rsquo;s messages is sent to Google Gemini for a second opinion,
-    because words alone cannot tell an argument from a threat. Before it is
-    sent:
+    Most of this happens inside our own database and nothing leaves it. Two
+    things are sent to Google Gemini, because words alone cannot tell an
+    argument from a threat:
   </p>
   <ul>
-    <li>passenger names are replaced with placeholders (P1, P2, and so on)</li>
+    <li><strong>A single message with a warning sign.</strong> Our database
+    looks at each new or edited message for one: a word on our list of
+    threats, sexual abuse, hate and scams; a link to a site other than IRCTC,
+    Indian Railways or RailBuzz; a phone number, email address or UPI ID; or a
+    room that is already heating up. A message with a warning sign, or one a
+    passenger reports, is sent on its own, and Gemini answers whether it looks
+    fine, needs a look, or breaks our community guidelines. Most messages
+    show no sign and are never sent. At most 100 messages a day are sent.</li>
+    <li><strong>An extract of a room.</strong> When the signals suggest a
+    room may have turned abusive, a recent extract of that room&rsquo;s
+    messages is sent for a second opinion on the whole conversation.</li>
+  </ul>
+  <p>Before either is sent:</p>
+  <ul>
+    <li>passenger names are replaced with placeholders (P1, P2, and so on, or
+    &ldquo;[passenger]&rdquo;)</li>
     <li>phone numbers and email addresses are removed</li>
     <li>no account identifier, train number or travel date is included</li>
   </ul>
+  <p>
+    Gemini&rsquo;s answer about a message, with a word or two saying why but
+    never a quote, is kept with the message and deleted with it (see
+    <a href="#chat-retention">how long chat is kept</a>).
+  </p>
   <p>
     The result is only ever shown to our moderators. <strong>It never
     automatically removes a message, restricts an account or closes a
