@@ -1,5 +1,5 @@
 <p class="updated">
-    Last updated 25 December 2026 · App: <code>com.railbuzz.app</code>
+    Last updated 28 December 2026 · App: <code>com.railbuzz.app</code>
   </p>
 
   <p>
@@ -85,15 +85,32 @@
       you chose, so we can send you updates about that journey and nothing else.</td>
       <td>Seven days after the journey, or at once if you delete your account</td>
     </tr>
+    <tr id="pnr-updates">
+      <td><strong>PNR updates</strong></td>
+      <td>If you tap Get PNR updates for a waitlisted or RAC ticket, so we can check
+      it for you before the chart and tell you how it moves: the PNR number,
+      encrypted with a key only our server holds; the one-way code made from it
+      (as in Usage limits); its last four digits, the train, journey date,
+      stations and class; and the last status seen, which has no names. The
+      checks go from our server to RailRadar, with nothing that identifies you.
+      For each check we also keep when it ran, its kind, what it found and
+      whether a notification was sent, without the PNR, to keep within our
+      monthly number of checks.</td>
+      <td>The PNR number is deleted as soon as the updates end: the ticket is
+      confirmed, the chart is prepared, the train or the ticket is cancelled, you
+      stop them, or at the latest an hour after the train leaves. The rest 7 days
+      after they end, or at once if you delete your account. The record of each
+      check after 120 days</td>
+    </tr>
     <tr>
       <td><strong>Notification token</strong></td>
       <td>A code from your phone that lets us send it notifications. It is registered
       when you sign in, each time you open the app, when you join a chat room and
       when you turn on journey alerts, with the app&rsquo;s random ID for that phone (see
       <a href="#phone-check">below</a>), so an alert about your account is not
-      sent to the phone it happened on. With it we keep whether journey alerts can
-      show on that phone (notifications on or off), so we do not keep checking a
-      train for alerts that cannot reach you.</td>
+      sent to the phone it happened on. With it we keep whether journey alerts and
+      PNR updates can show on that phone (notifications on or off), so we do not
+      keep checking a train or a PNR for updates that cannot reach you.</td>
       <td>Removed when you sign out or delete your account</td>
     </tr>
     <tr>
@@ -457,13 +474,13 @@
   <div class="table-scroll"><table>
     <tr><th>Provider</th><th>What reaches them</th></tr>
     <tr><td><strong>Google Firebase</strong> (Authentication)</td><td>Your mobile number, to send and check the verification code. If you sign in with Google, your Google account&rsquo;s name and email address. As a guest, only the anonymous account it makes for this installation, which it deletes once it is 30 days old, or at once when you log in (see <a href="#guest-account">above</a>)</td></tr>
-    <tr><td><strong>Google Firebase</strong> (Cloud Messaging)</td><td>Your phone&rsquo;s notification token, and the text of each notification: in chat, the sender&rsquo;s alias and the start of the message, with long numbers hidden; for a train you follow, its running status; for an account alert, what happened and when</td></tr>
+    <tr><td><strong>Google Firebase</strong> (Cloud Messaging)</td><td>Your phone&rsquo;s notification token, and the text of each notification: in chat, the sender&rsquo;s alias and the start of the message, with long numbers hidden; for a train you follow, its running status; for a PNR you get updates on, its status, naming the ticket only by the PNR&rsquo;s last four digits, the train and the date; for an account alert, what happened and when</td></tr>
     <tr><td><strong>Google Play</strong> (Integrity API)</td><td>When a code is checked, Google Play checks that the app came from Google Play and runs on a genuine Android device, and tells our server the result. The request is tied to that one check; it carries no name, number or message</td></tr>
     <tr><td><strong>Google Firebase</strong> (Crashlytics)</td><td>Crash diagnostics and your account identifier, a random code that is not your number or name</td></tr>
     <tr id="google-analytics"><td><strong>Google Analytics for Firebase</strong></td><td>The usage events above, such as which screens you open and the train numbers on them, with long numbers and email addresses removed on your phone first; your phone&rsquo;s model, Android version and language, and the app&rsquo;s version; and a random identifier Google creates for this installation of the app. Google works out your approximate area, such as your city, from your internet address and does not keep the address. It receives no name, mobile number, email address, account identifier, message, coordinates or advertising ID, and none of it is used for advertising. It tells us how many people use the app, how often, and which parts</td></tr>
     <tr><td><strong>Vercel</strong></td><td>Hosts the server that answers PNR checks and train lookups on railbuzz.in. It receives what you enter and your internet address, as any web server does; we do not keep either</td></tr>
     <tr><td><strong>Supabase</strong></td><td>Hosts the database and the server functions that hold your account and everything listed above</td></tr>
-    <tr><td><strong>RailRadar</strong></td><td>Train numbers, station codes and dates, and a PNR number when you check one. The requests come from our servers, with nothing that identifies you</td></tr>
+    <tr><td><strong>RailRadar</strong></td><td>Train numbers, station codes and dates, and a PNR number when you check one or get updates on it. The requests come from our servers, with nothing that identifies you</td></tr>
     <tr><td><strong>Your phone&rsquo;s speech service</strong> (usually Google&rsquo;s)</td><td>What you say after tapping the mic in RailBuzz AI, while it listens. It is part of your phone, not a service RailBuzz runs: it turns speech into words and gives the app only the words &mdash; see <a href="#voice">above</a></td></tr>
     <tr><td><strong>Google Gemini</strong></td><td>What you type to the RailBuzz AI assistant. Also, a chat message that shows a warning sign or that a passenger reports, and recent messages from a chat room when our automated safety checks flag that room for review, in both cases without names, phone numbers or email addresses &mdash; see <a href="#automated-checks">below</a></td></tr>
     <tr><td><strong>OpenAI</strong></td><td>Messages other passengers liked, disliked, reported or blocked over, with the messages around them, when we check whether that reaction was fair &mdash; see <a href="#contribution-scores">below</a>. OpenAI does not train its models on what it is sent through its API, and keeps it for up to 30 days to detect abuse of its service</td></tr>
