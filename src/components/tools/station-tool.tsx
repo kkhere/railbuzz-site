@@ -7,6 +7,8 @@ import {
   errorText,
   loadStations,
   lookup,
+  pageHow,
+  type How,
   type LookupError,
   type StationResult,
 } from "@/lib/rail-api";
@@ -19,6 +21,11 @@ import { remember, useRecent } from "@/lib/recent";
 // "station"). Shared with the app for two minutes, so a busy station costs
 // one request every two minutes at most, however many look. Above the
 // picker, the stations this browser looked at lately (lib/recent.ts).
+//
+// A board opened from a link (?code=) is asked as "open" (lib/rail-api.ts
+// How): it may be one kept from earlier, shown by its time and never as
+// live, or, when the website's share for opened pages is used, a button
+// that asks. A search, a recent station or Refresh is a tap.
 
 type Row = StationResult["trains"][number];
 
@@ -49,32 +56,40 @@ export function StationTool({
   const [names, setNames] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "loading">("idle");
   const [board, setBoard] = useState<StationResult | null>(null);
-  const [shown, setShown] = useState<{ station: Station; at: string } | null>(null);
+  const [shown, setShown] = useState<{ station: Station; at: string; kept: boolean } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** A board that loads when asked: the website's share for opened pages is used. */
+  const [needsTap, setNeedsTap] = useState<Station | null>(null);
   const honeypot = useRef<HTMLInputElement>(null);
   const recent = useRecent("stations");
 
-  async function run(s: Station) {
+  async function run(s: Station, how: How = "tap") {
     setState("loading");
     setError(null);
+    setNeedsTap(null);
     // Station names for the trains' ends: the list the picker already loads.
     void loadStations()
       .then(setNames)
       .catch(() => undefined);
-    const r = await lookup({ kind: "station", code: s.code }, honeypot.current?.value ?? "");
+    const r = await lookup({ kind: "station", code: s.code }, honeypot.current?.value ?? "", how);
     setState("idle");
     if ("result" in r) {
       setBoard(r.result);
       remember("stations", { code: s.code, name: s.name });
+      const fetched = r.result.asOf ? new Date(r.result.asOf) : new Date();
       setShown({
         station: s,
-        at: new Date().toLocaleTimeString("en-IN", {
+        at: (Number.isNaN(fetched.getTime()) ? new Date() : fetched).toLocaleTimeString("en-IN", {
           hour: "2-digit",
           minute: "2-digit",
           hour12: false,
           timeZone: "Asia/Kolkata",
         }),
+        kept: r.result.kept === true,
       });
+    } else if (r.error === "tap_needed") {
+      setBoard(null);
+      setNeedsTap(s);
     } else {
       setBoard(null);
       setError(
@@ -96,7 +111,7 @@ export function StationTool({
         if (!live) return;
         const s = { code: initialCode, name: all[initialCode] ?? initialCode };
         setStation(s);
-        if (!crawler) void run(s);
+        if (!crawler) void run(s, pageHow());
       })
       .catch(() => undefined);
     return () => {
@@ -165,6 +180,19 @@ export function StationTool({
           className="absolute -left-[9999px] h-px w-px opacity-0"
         />
         <div aria-live="polite">
+          {needsTap && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4 text-sm">
+              <span>The live board for {needsTap.name} loads when you ask for it.</span>
+              <button
+                type="button"
+                onClick={() => void run(needsTap, "tap")}
+                disabled={state === "loading"}
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-4 py-2 font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-70"
+              >
+                <TrainFront aria-hidden className="size-4" /> Show the live board
+              </button>
+            </div>
+          )}
           {error && (
             <p className="mt-4 rounded-2xl border border-destructive/50 bg-destructive/10 p-4 text-sm">
               {error}
@@ -182,8 +210,17 @@ export function StationTool({
                 <span className="font-mono text-base text-primary">{shown.station.code}</span>
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                {board.trains.length} {board.trains.length === 1 ? "train" : "trains"} · updated{" "}
-                {shown.at}
+                {board.trains.length} {board.trains.length === 1 ? "train" : "trains"} ·{" "}
+                {shown.kept ? (
+                  <>
+                    board from {shown.at} ·{" "}
+                    <span className="font-semibold text-foreground">
+                      not live: Refresh for the latest
+                    </span>
+                  </>
+                ) : (
+                  <>updated {shown.at}</>
+                )}
               </p>
             </div>
             <button

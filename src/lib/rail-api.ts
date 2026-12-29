@@ -69,6 +69,10 @@ export type BetweenResult = {
 
 export type StationResult = {
   code: string;
+  /** When the board was fetched (since migration 130). */
+  asOf?: string;
+  /** An older board kept, not live: shown by its time (since 130). */
+  kept?: boolean;
   trains: {
     number: string;
     name: string;
@@ -100,8 +104,35 @@ type ResultOf<R extends Request> = R["kind"] extends "pnr"
       ? BetweenResult
       : StationResult;
 
+/**
+ * How a lookup was asked (admin migration 130): "tap", a passenger asked;
+ * "open", the page asked by itself as it opened on a link (?code=, ?n=,
+ * ?from=&to=). An opened page has its own, smaller share of the day's live
+ * lookups, so links followed by crawlers and scripts cannot use up the
+ * passengers' boards (14 December 2026); past it, a tap still asks.
+ */
+export type How = "open" | "tap";
+
+/**
+ * How a page that looks something up as it opens should say it asked:
+ * "open" when it is the first page of the tab (a link from elsewhere, a
+ * crawler, or a reload of one), "tap" when the visitor came to it by a link
+ * on the site, which TanStack Router numbers in history (__TSR_index above
+ * 0, @tanstack/history).
+ */
+export function pageHow(): How {
+  try {
+    const index = (window.history.state as { __TSR_index?: unknown } | null)?.__TSR_index;
+    return typeof index === "number" && index > 0 ? "tap" : "open";
+  } catch {
+    return "open";
+  }
+}
+
 /** What went wrong, as a word the page turns into a sentence. */
 export type LookupError =
+  | "tap_needed"
+  | "not_cached"
   | "bad_request"
   | "not_found"
   | "visitor_limit"
@@ -114,12 +145,13 @@ export type LookupError =
 export async function lookup<R extends Request>(
   request: R,
   honeypot = "",
+  how: How = "tap",
 ): Promise<{ result: ResultOf<R> } | { error: LookupError }> {
   try {
     const res = await fetch(RAIL_API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...request, website: honeypot }),
+      body: JSON.stringify({ ...request, website: honeypot, how }),
       credentials: "omit",
       referrerPolicy: "no-referrer",
     });
@@ -148,6 +180,8 @@ export function errorText(error: LookupError, what: string): string {
       return "That doesn't look right. Check what you entered and try again.";
     case "not_found":
       return "Nothing was found for that.";
+    case "tap_needed":
+      return "This loads when you ask for it: tap the button.";
     default:
       return "This isn't available right now. Please try again later, or use the RailBuzz app.";
   }

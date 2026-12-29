@@ -8,6 +8,8 @@ import {
   errorText,
   loadStations,
   lookup,
+  pageHow,
+  type How,
   type LookupError,
 } from "@/lib/rail-api";
 import { durationText, hasPage } from "@/lib/trains";
@@ -135,6 +137,8 @@ export function BetweenTool({
   /** The two codes the shown list was asked for: a train's note compares with these. */
   const [asked, setAsked] = useState<{ from: string; to: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** A search that loads when asked: the website's share for opened pages is used. */
+  const [needsTap, setNeedsTap] = useState<{ a: Station; b: Station; near: boolean } | null>(null);
   const [day, setDay] = useState<string>("all");
   const [fromSel, setFromSel] = useState<string | null>(null);
   const [allStations, setAllStations] = useState(false);
@@ -152,11 +156,12 @@ export function BetweenTool({
     }
   }, []);
 
-  async function run(a: Station, b: Station, near: boolean = nearby) {
+  async function run(a: Station, b: Station, near: boolean = nearby, how: How = "tap") {
     const n = ++latest.current;
     setState("loading");
     setMore(false);
     setError(null);
+    setNeedsTap(null);
     setResult(null);
     setDay("all");
     setFromSel(null);
@@ -167,6 +172,7 @@ export function BetweenTool({
         ? { kind: "between", from: a.code, to: b.code, nearby: true }
         : { kind: "between", from: a.code, to: b.code },
       honeypot.current?.value ?? "",
+      how,
     );
     if (n !== latest.current) return;
     setState("idle");
@@ -186,13 +192,15 @@ export function BetweenTool({
         const again = await lookup(
           { kind: "between", from: a.code, to: b.code, nearby: true },
           honeypot.current?.value ?? "",
+          how,
         );
         if (n !== latest.current) return;
         setMore(false);
         if ("result" in again && again.result.trains.length >= r.result.trains.length)
           setResult(again.result);
       }
-    } else
+    } else if (r.error === "tap_needed") setNeedsTap({ a, b, near });
+    else
       setError(
         r.error === "not_found"
           ? "No trains were found between these stations."
@@ -231,7 +239,8 @@ export function BetweenTool({
         } catch {
           near = true;
         }
-        if (!crawler) void run(a, b, near);
+        // A link opened: "open" (lib/rail-api.ts How); the website's share for such pages may ask the button instead.
+        if (!crawler) void run(a, b, near, pageHow());
       })
       .catch(() => undefined);
     return () => {
@@ -359,6 +368,21 @@ export function BetweenTool({
           className="absolute -left-[9999px] h-px w-px opacity-0"
         />
         <div aria-live="polite">
+          {needsTap && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4 text-sm">
+              <span>
+                Trains from {needsTap.a.name} to {needsTap.b.name} load when you ask for them.
+              </span>
+              <button
+                type="button"
+                onClick={() => void run(needsTap.a, needsTap.b, needsTap.near, "tap")}
+                disabled={state === "loading"}
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-4 py-2 font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-70"
+              >
+                <Search aria-hidden className="size-4" /> Show trains
+              </button>
+            </div>
+          )}
           {error && (
             <p className="mt-4 rounded-2xl border border-destructive/50 bg-destructive/10 p-4 text-sm">
               {error}

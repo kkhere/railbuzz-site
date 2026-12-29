@@ -7,9 +7,11 @@
 // mid-morning, and passengers were told the limit was reached.
 //
 // So a page that would look something up as it opens (a shared link's
-// ?code=, ?from=&to=, ?n=) does not for these; the admin route refuses them
-// too (its own copy of this list). People are never in it: only crawlers
-// name themselves this way.
+// ?code=, ?from=&to=, ?n=) does not for these; the admin route gives them
+// only answers it already has, never a new RailRadar request (its own copy
+// of this list, migration 130). People are never in it: only crawlers name
+// themselves this way. Visit counts are sent for them all the same: the
+// dashboard counts crawlers apart, by name (components/visit-beacon.tsx).
 
 export const CRAWLER =
   /googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|google-extended|bingbot|bingpreview|adidxbot|slurp|duckduckbot|duckassistbot|baiduspider|yandex(bot|images|renderer)|applebot|petalbot|bytespider|facebookexternalhit|meta-externalagent|twitterbot|linkedinbot|whatsapp|telegrambot|discordbot|ahrefsbot|semrushbot|mj12bot|dotbot|amazonbot|gptbot|chatgpt-user|oai-searchbot|claudebot|claude-user|claude-searchbot|perplexitybot|ccbot|chrome-lighthouse|headlesschrome|pagespeed|ia_archiver/i;

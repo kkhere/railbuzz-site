@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { TrainSearch } from "@/components/train-search";
 import { TrainView } from "@/components/train-view";
 import { pageHead } from "@/lib/legal-page";
-import { errorText, lookup, type LookupError } from "@/lib/rail-api";
+import { errorText, lookup, pageHow, type How, type LookupError } from "@/lib/rail-api";
 import { hasPage, type Train } from "@/lib/trains";
 import { isCrawler } from "@/lib/crawler";
 import { useHydrated } from "@/lib/hydrated";
@@ -37,6 +37,8 @@ function AnyTrainPage() {
   const navigate = useNavigate();
   const [train, setTrain] = useState<Train | null>(null);
   const [error, setError] = useState<LookupError | null>(null);
+  // Asked again with a tap (the website's share for opened pages was used).
+  const [asking, setAsking] = useState<How | null>(null);
 
   useEffect(() => {
     setTrain(null);
@@ -49,7 +51,7 @@ function AnyTrainPage() {
     // Not looked up for a crawler (lib/crawler.ts): this page is not for search engines.
     if (isCrawler()) return;
     let live = true;
-    void lookup({ kind: "train", number: n }).then((r) => {
+    void lookup({ kind: "train", number: n }, "", asking ?? pageHow()).then((r) => {
       if (!live) return;
       if ("result" in r) {
         setTrain(r.result);
@@ -62,7 +64,7 @@ function AnyTrainPage() {
     return () => {
       live = false;
     };
-  }, [n, navigate]);
+  }, [n, navigate, asking]);
 
   if (train) return <TrainView t={train} />;
 
@@ -92,7 +94,19 @@ function AnyTrainPage() {
           of {n}…
         </p>
       )}
-      {n && error && (
+      {n && error === "tap_needed" && (
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-background p-5">
+          <span>The timetable of {n} loads when you ask for it.</span>
+          <button
+            type="button"
+            onClick={() => setAsking("tap")}
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-4 py-2 font-semibold text-primary-foreground transition hover:brightness-110"
+          >
+            Show the timetable
+          </button>
+        </div>
+      )}
+      {n && error && error !== "tap_needed" && (
         <div
           className="mt-10 rounded-2xl border border-destructive/50 bg-destructive/10 p-5"
           role="alert"

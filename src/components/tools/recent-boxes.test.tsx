@@ -127,7 +127,7 @@ describe("Recent row above the boxes", () => {
     render(<StationTool onSearch={onSearch} />);
     const row = await screen.findByRole("group", { name: "Recent stations" });
     fireEvent.click(within(row).getByRole("button", { name: /Search again: BZA Vijayawada/ }));
-    await waitFor(() => expect(lookup).toHaveBeenCalledWith({ kind: "station", code: "BZA" }, ""));
+    await waitFor(() => expect(lookup).toHaveBeenCalledWith({ kind: "station", code: "BZA" }, "", "tap"));
     expect(onSearch).toHaveBeenCalledWith("BZA");
   });
 });
