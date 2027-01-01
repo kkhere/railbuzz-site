@@ -1,5 +1,5 @@
 <p class="updated">
-    Last updated 29 December 2026 · App: <code>com.railbuzz.app</code>
+    Last updated 1 January 2027 · App: <code>com.railbuzz.app</code>
   </p>
 
   <p>
@@ -105,13 +105,19 @@
     <tr>
       <td><strong>Notification token</strong></td>
       <td>A code from your phone that lets us send it notifications. It is registered
-      when you sign in, each time you open the app, when you join a chat room and
+      when you sign in, each time you open the app (also as a guest, for
+      <a href="#railbuzz-updates">RailBuzz updates</a>), when you join a chat room and
       when you turn on journey alerts, with the app&rsquo;s random ID for that phone (see
       <a href="#phone-check">below</a>), so an alert about your account is not
-      sent to the phone it happened on. With it we keep whether journey alerts and
-      PNR updates can show on that phone (notifications on or off), so we do not
-      keep checking a train or a PNR for updates that cannot reach you.</td>
-      <td>Removed when you sign out or delete your account</td>
+      sent to the phone it happened on. With it we keep whether journey alerts,
+      PNR updates and RailBuzz updates can show on that phone (notifications on or
+      off, and for RailBuzz updates your choice in the app), so we do not keep
+      checking a train or a PNR for updates that cannot reach you, and send RailBuzz
+      updates only where they can show and are wanted. For RailBuzz updates we also
+      keep the app&rsquo;s version and, when the phone already knows it, the part of
+      India you are in (see <a href="#location">Location</a>).</td>
+      <td>Removed when you sign out or delete your account; for RailBuzz updates,
+      also 120 days after you last opened the app</td>
     </tr>
     <tr>
       <td><strong>Phones your account is used on</strong></td>
@@ -196,7 +202,7 @@
       <td>Ratings and comments you send from the app, to improve it.</td>
       <td>Deleted three days after you delete your account</td>
     </tr>
-    <tr>
+    <tr id="usage-events">
       <td><strong>Usage events</strong> (screens opened, messages sent, whether a
       sign-in code was filled in from the SMS or typed)</td>
       <td>Understanding which features are used, so we know what to improve. A copy
@@ -369,17 +375,20 @@
   <h2 id="location">Location, specifically</h2>
   <div class="card">
     <p style="margin-top:0">
-      <strong>We do not store your location, and we never send your coordinates to
-      our servers.</strong>
+      <strong>We never send your coordinates to our servers, and we keep no more of
+      your location than the part of India you are in.</strong>
     </p>
     <p>
       Your position is used on your device to work out three things: the nearest
       railway station, how far you are from the track of the train whose chat room
       you have opened, and which town and state you are in. Only results leave the
-      device: the distance as a coarse range such as &ldquo;2&ndash;10 km&rdquo;,
-      and, when you ask the assistant for railway news, the town and state, such as
-      &ldquo;Secunderabad, Telangana&rdquo;, so it can choose news for your area.
-      Never a latitude and longitude.
+      device: the distance as a coarse range such as &ldquo;2&ndash;10 km&rdquo;;
+      when you ask the assistant for railway news, the town and state, such as
+      &ldquo;Secunderabad, Telangana&rdquo;, so it can choose news for your area;
+      and the part of India that town is in (north, south, east, west or central),
+      so that notices and <a href="#railbuzz-updates">RailBuzz updates</a> meant for
+      your area reach you. Only that part of India is kept, with your phone&rsquo;s
+      notification token. Never a latitude and longitude.
     </p>
     <p style="margin-bottom:0">
       Turning a position into a town name is done by Android&rsquo;s built-in
@@ -406,6 +415,28 @@
   <p>
     Voice input is optional. You can always type, and you can turn off the
     microphone for RailBuzz in Android settings.
+  </p>
+
+  <h2 id="railbuzz-updates">RailBuzz updates</h2>
+  <p>
+    Now and then, usually once a week and never more than twice, we send news
+    about RailBuzz and Indian Railways: new features, festival special trains,
+    travel tips. They never carry ads for other companies. We choose who gets one
+    only by whether the app is signed in, when it was last opened, its version and
+    the part of India it is in; never by your name, number, PNR or journeys.
+  </p>
+  <p>
+    To stop them, use <strong>Turn off updates</strong> on any update, the
+    RailBuzz updates switch in the menu&rsquo;s App Settings, or the &ldquo;RailBuzz
+    updates&rdquo; category in Android&rsquo;s settings. This doesn&rsquo;t affect
+    journey alerts, PNR updates, chat or account alerts.
+  </p>
+  <p>
+    We note whether each update reached your phone, was shown (or why not) and
+    was opened, and whether updates were turned off there, with the app&rsquo;s
+    random ID for that phone and whether it was signed in. We keep that for 30
+    days after the update is sent, then only the totals for each update. The app
+    also counts these among its <a href="#usage-events">usage events</a>.
   </p>
 
   <h2>What other passengers can see</h2>
@@ -487,7 +518,7 @@
   <div class="table-scroll"><table>
     <tr><th>Provider</th><th>What reaches them</th></tr>
     <tr><td><strong>Google Firebase</strong> (Authentication)</td><td>Your mobile number, to send and check the verification code. If you sign in with Google, your Google account&rsquo;s name and email address. As a guest, only the anonymous account it makes for this installation, which it deletes once it is 30 days old, or at once when you log in (see <a href="#guest-account">above</a>)</td></tr>
-    <tr><td><strong>Google Firebase</strong> (Cloud Messaging)</td><td>Your phone&rsquo;s notification token, and the text of each notification: in chat, the sender&rsquo;s alias and the start of the message, with long numbers hidden; for a train you follow, its running status; for a PNR you get updates on, its status, naming the ticket only by the PNR&rsquo;s last four digits, the train and the date; for an account alert, what happened and when</td></tr>
+    <tr><td><strong>Google Firebase</strong> (Cloud Messaging)</td><td>Your phone&rsquo;s notification token, and the text of each notification: in chat, the sender&rsquo;s alias and the start of the message, with long numbers hidden; for a train you follow, its running status; for a PNR you get updates on, its status, naming the ticket only by the PNR&rsquo;s last four digits, the train and the date; for an account alert, what happened and when; for a RailBuzz update, its title, its text and the screen it opens</td></tr>
     <tr><td><strong>Google Play</strong> (Integrity API)</td><td>When a code is checked, Google Play checks that the app came from Google Play and runs on a genuine Android device, and tells our server the result. The request is tied to that one check; it carries no name, number or message</td></tr>
     <tr><td><strong>Google Firebase</strong> (Crashlytics)</td><td>Crash diagnostics and your account identifier, a random code that is not your number or name</td></tr>
     <tr id="google-analytics"><td><strong>Google Analytics for Firebase</strong></td><td>The usage events above, such as which screens you open and the train numbers on them, with long numbers and email addresses removed on your phone first; your phone&rsquo;s model, Android version and language, and the app&rsquo;s version; and a random identifier Google creates for this installation of the app. Google works out your approximate area, such as your city, from your internet address and does not keep the address. It receives no name, mobile number, email address, account identifier, message, coordinates or advertising ID, and none of it is used for advertising. It tells us how many people use the app, how often, and which parts</td></tr>
@@ -592,6 +623,9 @@
       RailBuzz in Android settings. Voice input is optional.</li>
     <li><strong>Turn off notifications</strong> in Android settings, or mute a chat
       room from its menu.</li>
+    <li><strong>Turn off RailBuzz updates</strong> from any update, the menu&rsquo;s
+      App Settings or Android settings, and keep journey alerts, PNR updates and
+      chat. See <a href="#railbuzz-updates">RailBuzz updates</a>.</li>
     <li><strong>Stop a train's journey alerts</strong> at any time.</li>
     <li><strong>Take back a like or dislike</strong> by tapping it again.</li>
     <li><strong>Reshuffle your alias</strong> from the profile screen.</li>
