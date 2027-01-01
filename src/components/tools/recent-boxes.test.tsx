@@ -103,6 +103,17 @@ describe("Recent row above the boxes", () => {
     expect(localStorage.getItem("recent_pnrs")).toBeNull();
   });
 
+  it("PNR: paused for the month says so and points to the app, not today's limit", async () => {
+    lookup.mockResolvedValue({ error: "month_limit" });
+    render(<PnrTool />);
+    fireEvent.change(screen.getByLabelText("PNR number"), { target: { value: "1234567890" } });
+    fireEvent.click(screen.getByRole("button", { name: /Check PNR status/ }));
+    await screen.findByText(
+      /PNR checks on the website are paused for now\. You can still check your PNR in the RailBuzz app\./,
+    );
+    expect(screen.queryByText(/for today/)).toBeNull();
+  });
+
   it("Train: the trains opened lately, each a link to its page (to its chat on Train Chat)", async () => {
     act(() => {
       remember("trains", { number: "12723", name: "Telangana Express" });
@@ -127,7 +138,9 @@ describe("Recent row above the boxes", () => {
     render(<StationTool onSearch={onSearch} />);
     const row = await screen.findByRole("group", { name: "Recent stations" });
     fireEvent.click(within(row).getByRole("button", { name: /Search again: BZA Vijayawada/ }));
-    await waitFor(() => expect(lookup).toHaveBeenCalledWith({ kind: "station", code: "BZA" }, "", "tap"));
+    await waitFor(() =>
+      expect(lookup).toHaveBeenCalledWith({ kind: "station", code: "BZA" }, "", "tap"),
+    );
     expect(onSearch).toHaveBeenCalledWith("BZA");
   });
 });

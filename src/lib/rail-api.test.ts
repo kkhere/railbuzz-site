@@ -36,4 +36,12 @@ describe("lookup", () => {
   it("has a sentence for tap_needed", () => {
     expect(errorText("tap_needed", "station boards")).toMatch(/tap the button/);
   });
+
+  it("has a sentence for month_limit that does not say today, and points to the app", () => {
+    const text = errorText("month_limit", "station boards");
+    expect(text).toBe(
+      "The website's station boards are paused for now. The RailBuzz app still has them.",
+    );
+    expect(text).not.toMatch(/today/);
+  });
 });

@@ -26,6 +26,20 @@ import { remember, useRecent } from "@/lib/recent";
 // How): it may be one kept from earlier, shown by its time and never as
 // live, or, when the website's share for opened pages is used, a button
 // that asks. A search, a recent station or Refresh is a tap.
+//
+// An older board says why it is not live (1 January 2027). "Refresh for the
+// latest" only when a Refresh can ask for it; when the website's live boards
+// for today are used up, or paused for the month, it says so and points to the
+// app. Refresh stays: it still gives a newer board if the app fetched one.
+
+/** The line after "board from HH:MM" for an older board, by why it was given. */
+function notLiveText(limit: StationResult["limit"]): string {
+  if (limit === "day")
+    return "not live: the website's live boards for today are used up. The RailBuzz app has them live.";
+  if (limit === "month")
+    return "not live: the website's live boards are paused for now. The RailBuzz app has them live.";
+  return "not live: Refresh for the latest";
+}
 
 type Row = StationResult["trains"][number];
 
@@ -56,7 +70,12 @@ export function StationTool({
   const [names, setNames] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "loading">("idle");
   const [board, setBoard] = useState<StationResult | null>(null);
-  const [shown, setShown] = useState<{ station: Station; at: string; kept: boolean } | null>(null);
+  const [shown, setShown] = useState<{
+    station: Station;
+    at: string;
+    kept: boolean;
+    limit: StationResult["limit"];
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   /** A board that loads when asked: the website's share for opened pages is used. */
   const [needsTap, setNeedsTap] = useState<Station | null>(null);
@@ -86,6 +105,7 @@ export function StationTool({
           timeZone: "Asia/Kolkata",
         }),
         kept: r.result.kept === true,
+        limit: r.result.limit === "day" || r.result.limit === "month" ? r.result.limit : undefined,
       });
     } else if (r.error === "tap_needed") {
       setBoard(null);
@@ -215,7 +235,7 @@ export function StationTool({
                   <>
                     board from {shown.at} ·{" "}
                     <span className="font-semibold text-foreground">
-                      not live: Refresh for the latest
+                      {notLiveText(shown.limit)}
                     </span>
                   </>
                 ) : (

@@ -73,6 +73,14 @@ export type StationResult = {
   asOf?: string;
   /** An older board kept, not live: shown by its time (since 130). */
   kept?: boolean;
+  /**
+   * Why an older board was given when a limit is the reason (since 1 January
+   * 2027): "day", the website's live boards for today are used up; "month",
+   * they are paused until RailRadar's month turns. Either way a Refresh cannot
+   * fetch a live one, so the page does not offer it as the way to the latest.
+   * Absent: a Refresh asks for the latest.
+   */
+  limit?: "day" | "month";
   trains: {
     number: string;
     name: string;
@@ -137,6 +145,9 @@ export type LookupError =
   | "not_found"
   | "visitor_limit"
   | "site_limit"
+  // Since 1 January 2027: the website's lookups that ask RailRadar are paused
+  // for the rest of RailRadar's month, so the app keeps what is left of it.
+  | "month_limit"
   | "busy"
   | "unavailable"
   | "forbidden"
@@ -170,6 +181,8 @@ export function errorText(error: LookupError, what: string): string {
       return `You have used today's ${what} on the website. The RailBuzz app has more.`;
     case "site_limit":
       return `The website's ${what} for today are used up. The RailBuzz app still has them.`;
+    case "month_limit":
+      return `The website's ${what} are paused for now. The RailBuzz app still has them.`;
     case "busy":
       return "Train information is busy right now. Please try again in a few minutes.";
     case "network":

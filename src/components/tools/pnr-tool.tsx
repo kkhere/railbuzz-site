@@ -18,6 +18,7 @@ const ERRORS: Record<string, string> = {
   not_found: "No booking was found for this PNR. It may be wrong, or the journey is over and Indian Railways has removed it.",
   visitor_limit: "You have used today's 5 PNR checks on the website. Check more PNR numbers in the RailBuzz app.",
   site_limit: "The website's PNR checks for today are used up. You can still check your PNR in the RailBuzz app.",
+  month_limit: "PNR checks on the website are paused for now. You can still check your PNR in the RailBuzz app.",
   busy: "PNR checks are busy right now. Please try again in a few minutes.",
   unavailable: "PNR checks are not available right now. Please try again later, or use the RailBuzz app.",
   forbidden: "This check only works on railbuzz.in.",

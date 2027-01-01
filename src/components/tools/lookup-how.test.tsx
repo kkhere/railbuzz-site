@@ -112,6 +112,50 @@ describe("Station board opened on a link", () => {
     );
     expect(await screen.findByText(/updated/i)).toBeInTheDocument();
   });
+
+  it("an older board given because today's live boards are used up says so, not Refresh", async () => {
+    lookup.mockResolvedValue(board({ asOf: "2026-12-29T05:12:00.000Z", kept: true, limit: "day" }));
+    render(<StationTool initialCode="BZA" />);
+    expect(await screen.findByText(/board from 10:42/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /not live: the website's live boards for today are used up\. the railbuzz app has them live\./i,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/refresh for the latest/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/updated/i)).not.toBeInTheDocument();
+    // Refresh stays: a newer board the app fetched since is still given.
+    expect(screen.getByRole("button", { name: /refresh/i })).toBeInTheDocument();
+  });
+
+  it("an older board given while the website's boards are paused for the month says so", async () => {
+    lookup.mockResolvedValue(
+      board({ asOf: "2026-12-29T05:12:00.000Z", kept: true, limit: "month" }),
+    );
+    render(<StationTool initialCode="BZA" />);
+    expect(await screen.findByText(/board from 10:42/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/not live: the website's live boards are paused for now/i),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/refresh for the latest/i)).not.toBeInTheDocument();
+  });
+
+  it("a limit word on a live board changes nothing: updated, as before", async () => {
+    lookup.mockResolvedValue(board({ asOf: new Date().toISOString(), kept: false, limit: "day" }));
+    render(<StationTool initialCode="BZA" />);
+    expect(await screen.findByText(/updated/i)).toBeInTheDocument();
+    expect(screen.queryByText(/not live/i)).not.toBeInTheDocument();
+  });
+
+  it("paused for the month with no board kept: a sentence that points to the app", async () => {
+    lookup.mockResolvedValue({ error: "month_limit" });
+    render(<StationTool initialCode="BZA" />);
+    expect(
+      await screen.findByText(
+        /the website's station boards are paused for now\. the railbuzz app still has them\./i,
+      ),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("Trains between stations opened on a link", () => {
